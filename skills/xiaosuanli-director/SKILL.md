@@ -21,7 +21,9 @@ examples_en:
 
 先理解用户希望观众看到什么、感受到什么，明确本次要到哪一步。只要求解析或编辑时，在该步完成后停止。已有素材、历史结果和用户改动优先保留。生成可能消耗账号积分与权益。
 
-使用 WorkBuddy 的小算狸导演连接器（xiaosuanli-director）。工具不可用时引导用户安装或启用同名连接器并重新连接。独立 Skill 也需要 MCP。
+使用 WorkBuddy 的小算狸导演连接器（xiaosuanli-director）。两个安装入口都连接[小算狸正式站](https://www.xiaosuanli.com)，业务请求由 MCP 发往 https://api.xiaosuanli.com。授权链接必须来自 auth_start，核对官网域名后再交给用户。不要用测试地址或自行构造授权链接。
+
+独立安装 Skill 时先检查同名 MCP。已启用连接器可直接使用，无需重复安装。工具不可用时按 @references/workbuddy-mcp.md 引导用户连接。
 
 ## 连接与选择
 

@@ -21,6 +21,9 @@ test('WorkBuddy metadata, MCP version, Skill and runtime agree', () => {
   assert.equal(meta.version, pkg.version);
   assert.equal(spec.runtime.version, pkg.engines.node);
   const skill = readFileSync('skills/' + meta.source + '/SKILL.md', 'utf8');
+  const setup = readFileSync('skills/' + meta.source + '/references/workbuddy-mcp.md', 'utf8');
+  assert.deepEqual(JSON.parse(setup.split('```json')[1].split('```')[0]), { mcpServers });
+  assert.ok(skill.includes('https://api.xiaosuanli.com') && skill.includes('https://www.xiaosuanli.com'));
   for (const key of ['name', 'display_name', 'display_name_en', 'description', 'description_zh', 'description_en', 'version', 'author']) {
     assert.match(skill, new RegExp('^' + key + ': .+', 'm'));
   }
@@ -40,6 +43,8 @@ test('real stdio handshake and local login state survive restart', async t => {
   const first = await start();
   assert.ok((await first.listTools()).tools.some(item => item.name === 'open_chapter'));
   const auth = JSON.parse((await first.callTool({ name: 'auth_start' })).content[0].text);
+  assert.equal(new URL(auth.url).origin, 'https://www.xiaosuanli.com');
+  assert.equal(new URL(auth.url).pathname, '/authorize/director');
   assert.equal(new URL(auth.url).searchParams.get('clientId'), 'xiaosuanli-workbuddy');
   await first.close();
   const second = await start();
@@ -62,6 +67,7 @@ async function fixture(t) {
   }));
   let child;
   async function fetcher(url, options) {
+    assert.equal(new URL(url).origin, 'https://api.xiaosuanli.com');
     const path = new URL(url).pathname;
     const body = options.body ? JSON.parse(options.body) : {};
     calls.push({ path, body, headers: options.headers });
