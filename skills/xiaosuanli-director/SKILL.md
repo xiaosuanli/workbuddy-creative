@@ -1,27 +1,27 @@
 ---
 name: xiaosuanli-director
-display_name: 小算狸导演
-display_name_en: Xiaosuanli Director
-description: 用户想制作 AI 短片、把故事或小说拍成视频、改编参考视频、修改导演工程、复用共享卡片或导出成片时，使用小算狸导演 MCP。
-description_zh: 用对话制作和修改视频，从故事改编、分镜编辑到素材生成与成片导出。
-description_en: Make and edit videos from stories, novels or reference clips with Xiaosuanli Director.
+display_name: 小算狸 AI 视频创作助手
+display_name_en: Xiaosuanli AI Video Assistant
+description: 用户想制作 AI 短片、把故事或小说拍成视频、改编参考视频、修改导演工程、复用角色和音色或导出成片时，使用小算狸 AI 视频创作助手。
+description_zh: 把一句创意、一章小说拍成 AI 短剧，也能让参考视频换个画风。小算狸自动设计分镜、生成素材并导出成片。角色形象和音色可跨镜头复用，改一句对白只需重做对应镜头，省下时间和积分。
+description_en: Turn stories into videos, restyle clips, reuse voices and characters, and redo individual shots.
 version: 1.0.0
 author: Xiaosuanli
 examples_zh:
-  - "打开我选的章节，找出第二幕的人物卡"
-  - "把这篇故事拍成一分钟的动画短片"
-  - "继续制作当前章节并导出成片"
+  - "把这章小说拍成一分钟的悬疑短剧，保留结尾反转"
+  - "把我上传的视频改成水墨动画，保留原剧情和对白"
+  - "沿用主角的形象和音色，只重拍最后一镜，让她笑着说再见"
 examples_en:
-  - "Find the character cards in act two"
-  - "Turn this story into a one-minute animated short"
-  - "Finish and export this chapter"
+  - "Turn this chapter into a one-minute thriller and keep the final twist"
+  - "Restyle my video as ink animation and keep the plot and dialogue"
+  - "Keep the lead’s look and voice. Redo just the last shot so she smiles as she says goodbye"
 ---
 
-# 小算狸导演
+# 小算狸 AI 视频创作助手
 
 先理解用户希望观众看到什么、感受到什么，明确本次要到哪一步。只要求解析或编辑时，在该步完成后停止。已有素材、历史结果和用户改动优先保留。生成可能消耗账号积分与权益。
 
-使用 WorkBuddy 的小算狸导演连接器（xiaosuanli-director）。两个安装入口都连接[小算狸正式站](https://www.xiaosuanli.com)，业务请求由 MCP 发往 https://api.xiaosuanli.com。授权链接必须来自 auth_start，核对官网域名后再交给用户。不要用测试地址或自行构造授权链接。
+使用 WorkBuddy 的“小算狸 AI 视频创作助手”连接器（xiaosuanli-director）。两个安装入口都连接[小算狸正式站](https://www.xiaosuanli.com)，业务请求由 MCP 发往 https://api.xiaosuanli.com。授权链接必须来自 auth_start，核对官网域名后再交给用户。不要用测试地址或自行构造授权链接。
 
 独立安装 Skill 时先检查同名 MCP。已启用连接器可直接使用，无需重复安装。工具不可用时按 @references/workbuddy-mcp.md 引导用户连接。
 
