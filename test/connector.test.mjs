@@ -17,12 +17,16 @@ test('WorkBuddy metadata, MCP version, Skill and runtime agree', () => {
   const { mcpServers } = json('mcp.json');
   assert.deepEqual(Object.keys(mcpServers), [meta.source]);
   const spec = mcpServers[meta.source];
-  assert.equal(spec.args.at(-1), pkg.name + '@' + meta.version);
-  assert.equal(meta.version, pkg.version);
-  assert.equal(spec.runtime.version, pkg.engines.node);
+  assert.equal(spec.type, 'streamableHttp');
+  assert.equal(meta.auth_mode, 'server-side');
+  assert.equal(meta.server_auth.auth_type, 'mcp_oauth');
+  assert.equal(spec.url, 'https://api.xiaosuanli.com/api/mcp/workbuddy');
+  assert.equal(meta.server_auth.data.mcp_oauth.server_url, spec.url);
   const skill = readFileSync('skills/' + meta.source + '/SKILL.md', 'utf8');
   const setup = readFileSync('skills/' + meta.source + '/references/workbuddy-mcp.md', 'utf8');
-  assert.deepEqual(JSON.parse(setup.split('```json')[1].split('```')[0]), { mcpServers });
+  assert.ok(setup.includes(spec.url));
+  assert.ok(skill.includes('version: ' + meta.version));
+  assert.doesNotMatch(skill + setup, /auth_start|auth_complete|npx/);
   assert.ok(skill.includes('https://api.xiaosuanli.com') && skill.includes('https://www.xiaosuanli.com'));
   for (const key of ['name', 'display_name', 'display_name_en', 'description', 'description_zh', 'description_en', 'version', 'author']) {
     assert.match(skill, new RegExp('^' + key + ': .+', 'm'));

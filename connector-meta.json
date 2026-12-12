@@ -7,8 +7,18 @@
   "description_en": "Turn stories into videos, restyle clips, reuse voices and characters, and redo individual shots.",
   "source": "xiaosuanli-director",
   "type": "mcp",
-  "version": "1.0.0",
-  "minWorkbuddyVersion": "5.0.0",
+  "version": "1.1.0",
+  "minWorkbuddyVersion": "4.24.0",
+  "auth_mode": "server-side",
+  "server_auth": {
+    "auth_type": "mcp_oauth",
+    "data": {
+      "mcp_oauth": {
+        "server_url": "https://api.xiaosuanli.com/api/mcp/workbuddy",
+        "scopes": "project:read project:select account:read project:write image:generate video:generate director:run export:create"
+      }
+    }
+  },
   "examples_zh": ["把这章小说拍成一分钟的悬疑短剧，保留结尾反转", "把我上传的视频改成水墨动画，保留原剧情和对白", "沿用主角的形象和音色，只重拍最后一镜，让她笑着说再见"],
   "examples_en": ["Turn this chapter into a one-minute thriller and keep the final twist", "Restyle my video as ink animation and keep the plot and dialogue", "Keep the lead’s look and voice. Redo just the last shot so she smiles as she says goodbye"]
 }

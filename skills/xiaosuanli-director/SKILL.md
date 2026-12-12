@@ -5,7 +5,7 @@ display_name_en: Xiaosuanli AI Video Assistant
 description: 用户想制作 AI 短片、把故事或小说拍成视频、改编参考视频、修改导演工程、复用角色和音色或导出成片时，使用小算狸 AI 视频创作助手。
 description_zh: 把一句创意、一章小说拍成 AI 短剧，也能让参考视频换个画风。小算狸自动设计分镜、生成素材并导出成片。角色形象和音色可跨镜头复用，改一句对白只需重做对应镜头，省下时间和积分。
 description_en: Turn stories into videos, restyle clips, reuse voices and characters, and redo individual shots.
-version: 1.0.0
+version: 1.1.0
 author: Xiaosuanli
 examples_zh:
   - "把这章小说拍成一分钟的悬疑短剧，保留结尾反转"
@@ -21,7 +21,7 @@ examples_en:
 
 先理解用户希望观众看到什么、感受到什么，明确本次要到哪一步。只要求解析或编辑时，在该步完成后停止。已有素材、历史结果和用户改动优先保留。生成可能消耗账号积分与权益。
 
-使用 WorkBuddy 的“小算狸 AI 视频创作助手”连接器（xiaosuanli-director）。两个安装入口都连接[小算狸正式站](https://www.xiaosuanli.com)，业务请求由 MCP 发往 https://api.xiaosuanli.com。授权链接必须来自 auth_start，核对官网域名后再交给用户。不要用测试地址或自行构造授权链接。
+使用 WorkBuddy 的“小算狸 AI 视频创作助手”连接器（xiaosuanli-director）。两个安装入口均使用[小算狸正式站](https://www.xiaosuanli.com)和 https://api.xiaosuanli.com/api/mcp/workbuddy 。连接时由 WorkBuddy 发起 MCP OAuth，用户在官网确认后自动返回。不要索取或转发任何凭据。
 
 独立安装 Skill 时先检查同名 MCP。已启用连接器可直接使用，无需重复安装。工具不可用时按 @references/workbuddy-mcp.md 引导用户连接。
 
@@ -29,15 +29,12 @@ examples_en:
 
 | 工具 | 输入 | 返回与用途 |
 | --- | --- | --- |
-| status | 无 | 本机连接、权限、到期时间或待授权状态 |
-| auth_start | 无 | 网页授权链接、state 和有效期，展示链接请用户自行登录 |
-| auth_complete | code, state | 用户发回的一次性码与本次 state，返回连接状态，不回显码 |
+| status | 无 | 已连接渠道、有效期和权限 |
 | account | 无 | 账号、会员、通用积分和视频额度 |
 | projects | 无 | 可选工程目录 |
 | chapters | projectId | 章节、剧本 ID 和工程版本 |
-| logout | 无 | 用户明确要求断开时撤销本渠道授权 |
 
-只申请任务所需权限。要授权后选工程或新建工程时，用户在网页勾选工程选择权限。只读、修改、生成与导出分开授权。不要索取密码、访问令牌或读取本机私密文件。LOGIN_PENDING 等待网页确认。兑换中断先查 status，LOGIN_EXCHANGE_INTERRUPTED 仅在用户要求重试时沿用同一码和 state。过期、已使用或 401 时重新授权。403 检查工程和权限，积分不足停止收费提交。
+只申请任务所需权限。要授权后选工程或新建工程时，用户在网页勾选工程选择权限。只读、修改、生成与导出分开授权。401 时请用户在 WorkBuddy 中重新连接，403 时检查工程和权限，积分不足停止收费提交。撤销授权请使用小算狸官网“我的授权”。
 
 ## 对话与章节
 

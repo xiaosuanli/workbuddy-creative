@@ -1,10 +1,8 @@
 {
   "mcpServers": {
     "xiaosuanli-director": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["--yes", "@xiaosuanli/workbuddy-creative@1.0.0"],
-      "runtime": { "type": "node", "version": ">=22.14.0" },
+      "type": "streamableHttp",
+      "url": "https://api.xiaosuanli.com/api/mcp/workbuddy",
       "timeout": 90000
     }
   }
