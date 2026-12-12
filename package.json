@@ -1,0 +1,28 @@
+{
+  "name": "@xiaosuanli/workbuddy-creative",
+  "version": "1.0.0",
+  "description": "小算狸 WorkBuddy 导演连接器，使用 MCP 制作、修改和导出视频",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "bin": {
+    "xiaosuanli-workbuddy": "src/server.mjs"
+  },
+  "files": [
+    "src",
+    "skills",
+    "mcp.json",
+    "connector-meta.json",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "repository": "github:xiaosuanli/workbuddy-creative",
+  "license": "UNLICENSED"
+}

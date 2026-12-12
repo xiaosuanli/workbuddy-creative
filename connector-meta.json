@@ -1,0 +1,14 @@
+{
+  "name": "小算狸导演",
+  "name_zh": "小算狸导演",
+  "name_en": "Xiaosuanli Director",
+  "description": "将故事、小说或参考视频制作成短片，编辑分镜、复用素材并导出成片。",
+  "description_zh": "将故事、小说或参考视频制作成短片，编辑分镜、复用素材并导出成片。",
+  "description_en": "Turn stories and reference clips into videos, edit scenes, reuse assets and export the final cut.",
+  "source": "xiaosuanli-director",
+  "type": "mcp",
+  "version": "1.0.0",
+  "minWorkbuddyVersion": "5.0.0",
+  "examples_zh": ["把这篇故事拍成一分钟的动画短片", "将第二个镜头改为近景，保留原对白", "检查本章进度并导出成片"],
+  "examples_en": ["Adapt this story into a one-minute animation", "Use a close-up in shot two and keep the dialogue", "Check progress and export this chapter"]
+}
