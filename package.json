@@ -14,7 +14,7 @@
     "skills",
     "mcp.json",
     "connector-meta.json",
-    "icon.svg"
+    "icon.png"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs"

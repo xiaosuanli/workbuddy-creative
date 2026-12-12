@@ -27,7 +27,11 @@ test('WorkBuddy metadata, MCP version, Skill and runtime agree', () => {
   for (const key of ['name', 'display_name', 'display_name_en', 'description', 'description_zh', 'description_en', 'version', 'author']) {
     assert.match(skill, new RegExp('^' + key + ': .+', 'm'));
   }
-  assert.match(readFileSync('icon.svg', 'utf8'), /<svg/);
+  const icon = readFileSync('icon.png');
+  assert.ok(pkg.files.includes('icon.png'));
+  assert.equal(icon.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  assert.deepEqual([icon.readUInt32BE(16), icon.readUInt32BE(20)], [512, 512]);
+  assert.ok(icon.length <= 500000);
 });
 
 test('real stdio handshake and local login state survive restart', async t => {
