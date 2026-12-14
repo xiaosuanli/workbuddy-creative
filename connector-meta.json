@@ -7,7 +7,7 @@
   "description_en": "Turn stories into videos, restyle clips, reuse voices and characters, and redo individual shots.",
   "source": "xiaosuanli-director",
   "type": "mcp",
-  "version": "1.1.0",
+  "version": "1.1.3",
   "minWorkbuddyVersion": "4.24.0",
   "auth_mode": "server-side",
   "server_auth": {
@@ -19,6 +19,18 @@
       }
     }
   },
-  "examples_zh": ["把这章小说拍成一分钟的悬疑短剧，保留结尾反转", "把我上传的视频改成水墨动画，保留原剧情和对白", "沿用主角的形象和音色，只重拍最后一镜，让她笑着说再见"],
-  "examples_en": ["Turn this chapter into a one-minute thriller and keep the final twist", "Restyle my video as ink animation and keep the plot and dialogue", "Keep the lead’s look and voice. Redo just the last shot so she smiles as she says goodbye"]
+  "examples_zh": [
+    "我想拍一部短片，还没想好故事。请一次问我一个问题，和我一起定分镜",
+    "新建《末班车》并打开第一章，只给我编辑链接，先不生成",
+    "把这章小说拍成一分钟的悬疑短剧，保留结尾反转",
+    "把我上传的视频改成水墨动画，保留原剧情和对白",
+    "沿用主角的形象和音色，只重拍最后一镜，让她笑着说再见"
+  ],
+  "examples_en": [
+    "Help me develop a short film and storyboard from scratch. Ask one question at a time",
+    "Create Last Train, open chapter one and share the editor link. No generation yet",
+    "Turn this chapter into a one-minute thriller and keep the final twist",
+    "Restyle my video as ink animation and keep the plot and dialogue",
+    "Keep the lead’s look and voice. Redo just the last shot so she smiles as she says goodbye"
+  ]
 }
