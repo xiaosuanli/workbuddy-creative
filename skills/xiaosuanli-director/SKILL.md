@@ -5,19 +5,15 @@ display_name_en: Xiaosuanli AI Video Assistant
 description: 用小算狸创作 AI 短片。适用于从零构思短剧、空工程引导、写视频分镜、小说转视频、参考视频改编、复用角色和音色、局部重拍、查询小算狸工程进度或积分、预览与导出成片。
 description_zh: 把一句创意、一章小说拍成 AI 短剧，也能让参考视频换个画风。小算狸自动设计分镜、生成素材并导出成片。角色形象和音色可跨镜头复用，改一句对白只需重做对应镜头，省下时间和积分。
 description_en: Turn stories into videos, restyle clips, reuse voices and characters, and redo individual shots.
-version: 1.1.3
+version: 1.1.4
 author: Xiaosuanli
 examples_zh:
   - "我想拍一部短片，还没想好故事。请一次问我一个问题，和我一起定分镜"
-  - "新建《末班车》并打开第一章，只给我编辑链接，先不生成"
   - "把这章小说拍成一分钟的悬疑短剧，保留结尾反转"
-  - "把我上传的视频改成水墨动画，保留原剧情和对白"
   - "沿用主角的形象和音色，只重拍最后一镜，让她笑着说再见"
 examples_en:
   - "Help me develop a short film and storyboard from scratch. Ask one question at a time"
-  - "Create Last Train, open chapter one and share the editor link. No generation yet"
   - "Turn this chapter into a one-minute thriller and keep the final twist"
-  - "Restyle my video as ink animation and keep the plot and dialogue"
   - "Keep the lead’s look and voice. Redo just the last shot so she smiles as she says goodbye"
 ---
 
